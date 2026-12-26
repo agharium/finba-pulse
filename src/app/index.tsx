@@ -1,5 +1,6 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { Dashboard } from '@/features/dashboard/dashboard';
+import { dashboardMock } from '@/features/dashboard/mock';
 
 export default function PulseScreen() {
-  return <PlaceholderScreen title="Pulse" description="Sua visão geral das finanças estará aqui." />;
+  return <Dashboard data={dashboardMock} />;
 }

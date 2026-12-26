@@ -1,12 +1,30 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 
 import AppTabs from '@/components/app-tabs';
-import { Colors } from '@/constants/theme';
+import { AppearanceProvider, useAppearance } from '@/hooks/appearance';
 import { useTheme } from '@/hooks/use-theme';
 
-export default function TabLayout() {
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  return (
+    <AppearanceProvider>
+      <TabLayout />
+    </AppearanceProvider>
+  );
+}
+
+function TabLayout() {
+  const { scheme } = useAppearance();
   const colors = useTheme();
-  const base = colors === Colors.dark ? DarkTheme : DefaultTheme;
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+
+  useEffect(() => {
+    SplashScreen.hide();
+  }, []);
 
   return (
     <ThemeProvider
@@ -21,6 +39,7 @@ export default function TabLayout() {
           notification: colors.expense,
         },
       }}>
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <AppTabs />
     </ThemeProvider>
   );
