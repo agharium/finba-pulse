@@ -1,27 +1,26 @@
 {
   "expo": {
-    "name": "finba-mini",
-    "slug": "finba-mini",
-    "version": "1.0.0",
+    "name": "Finba Pulse",
+    "slug": "finba-pulse",
+    "scheme": "finbapulse",
+    "platforms": ["ios", "android"],
+    "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "finbamini",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "bundleIdentifier": "se.finba.pulse",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "se.finba.pulse",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
-    },
-    "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "predictiveBackGestureEnabled": true
     },
     "plugins": [
       "expo-router",
